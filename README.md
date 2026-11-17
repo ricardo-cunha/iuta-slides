@@ -51,6 +51,25 @@ MkDocs will print a local preview URL, normally:
 
 <http://127.0.0.1:8000/iuta-slides/>
 
+## Export a presentation to PDF
+
+Install the PDF export dependency and its Chromium browser once:
+
+```powershell
+.venv\Scripts\python.exe -m pip install -r requirements-pdf.txt
+.venv\Scripts\python.exe -m playwright install chromium
+```
+
+Export a deck by passing its `index.html` and the PDF destination:
+
+```powershell
+.venv\Scripts\python.exe scripts\export_pdf.py `
+  presentations\20261103_fachtagung_digitales_labor\index.html `
+  exports\fachtagung-digitales-labor.pdf
+```
+
+If you omit the PDF destination, the script saves a PDF beside `index.html` with the same name. The exporter uses Chromium and Reveal.js print mode, keeps fragments on the same page, and matches the PDF page ratio to the slide size. Embedded videos appear as still frames near 0.5 seconds because PDF pages cannot show the motion.
+
 ## Get presentation links
 
 Set `SLIDES_ACCESS_SECRET` to the same private value configured in GitHub repository settings under **Settings → Secrets and variables → Actions**. The secret is used to derive a SHA-256 token for each presentation folder.
