@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="de">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="Ricardo Cunha">
+  <meta name="author-email" content="cunha@iuta.de">
+  <meta name="presentation-title" content="streamfind neu gedacht als CogniFlow prototype">
+  <meta name="presentation-date" content="2026-12-07">
+  <meta name="presentation-event" content="Erster CogniFlow Workshop">
+  <meta name="presentation-location" content="Duisburg">
+  <meta name="presentation-affiliation"
+    content="Institut fur Umwelt &amp; Energie, Technik &amp; Analytik e. V. (IUTA)">
+  <meta name="presentation-thank-you" content="Thank you for your attention">
+  <meta name="presentation-thank-you-subtitle" content="Visit the project in">
+  <meta name="presentation-project-link" content="streamfind.odea-project.org">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <link rel="stylesheet" href="../assets/template/vendor/reveal.js/reset.css">
+  <link rel="stylesheet" href="../assets/template/vendor/reveal.js/reveal.css">
+  <link rel="stylesheet" href="../assets/template/vendor/reveal.js/white.css">
+  <link rel="stylesheet" href="../assets/template/vendor/highlight.js/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../assets/template/template.css">
+  <link rel="stylesheet" href="../assets/template/layouts.css">
+  <style>
+    #title-slide .title-subtitle {
+      color: #fff;
+      font-size: .55em;
+      left: 4.34%;
+      line-height: 1.35;
+      position: absolute;
+      right: 8%;
+      top: 55%;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section id="title-slide" class="quarto-title-block">
+        <img class="banner-background" src="../assets/template/title-background.jpg" alt="">
+        <h1 class="title"></h1>
+        <div class="title-date"></div>
+        <div class="title-event"></div>
+        <div class="title-location"></div>
+        <div class="title-speakers"></div>
+        <div class="title-affiliations"></div>
+        <div class="title-logo iuta" aria-hidden="true"></div>
+        <div class="title-logo ude" aria-hidden="true"></div>
+        <div class="title-logo jrf" aria-hidden="true"></div>
+        <div class="title-funding-note">Die Institute der JRF werden vom<br>Land NRW institutionell gefördert</div>
+      </section>
+
+
+      <!-- Challenge question from Nitrozon project (report in tmp\IGF-FV 20478 N_Abschlussbericht_Nitr-O-zon_final_JH_UR.pdf) about study formation of nitrosamines and reveal potential precursors during advanced wastewater treatment with Ozone - second row after the question, list relevant steps taken: LC-MS/MS quantification, LC-HRMS NTS, custom processing of MS2 data for finding diagnostic traces as leads for direct precursors of nitrosamines formation.  -->
+      <section class="slide basic-slide" id="nitrozon-challenge">
+        <h2>Nitr-O-Zon challenge</h2>
+
+      </section>
+
+
+      <!-- Use figure presentations\assets\streamfind_motivation_lab.png as full slide to illustrate the challenge as an abstract way -->
+      <section class="slide basic-slide" id="figure-challenge">
+        <h2>There is so much mouse clicks that one can keep in memory</h2>
+
+      </section>
+
+
+      <!-- MARK: StreamFind project -->
+      <section class="slide" id="streamfind-logo-slide">
+        <h2>StreamFind (01.09.2022 - 31.08.2025)</h2>
+        <div class="slide-body">
+          <img class="full-slide-image" src="../assets/streamfind_project.png" alt="StreamFind project image">
+        </div>
+      </section>
+
+
+      <!-- MARK: The StreamFind plan -->
+      <section class="slide" id="streamfind-plan-slide">
+        <h2>StreamFind R package</h2>
+        <div class="slide-body">
+          <img class="full-slide-image" src="../assets/streamfind_plan.png" alt="StreamFind plan image">
+        </div>
+      </section>
+
+
+      <!-- MARK: StreamFind Analytical Workflows -->
+      <style>
+        .workflow-overview-slide .workflow-overview {
+          display: grid;
+          grid-template-columns: 1.05fr 1fr 1fr;
+          grid-template-rows: 1fr 1fr;
+          gap: 10px;
+          height: 100%;
+          min-height: 0;
+        }
+
+        .workflow-overview-slide .workflow-card {
+          align-items: center;
+          box-sizing: border-box;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          border: 2px solid #000;
+          min-height: 0;
+          overflow: hidden;
+          padding: 14px 18px;
+          text-align: center;
+        }
+
+        .workflow-overview-slide .workflow-card img {
+          display: block;
+          max-height: 100%;
+          max-width: 100%;
+          object-fit: contain;
+        }
+
+        .workflow-overview-slide .workflow-nontarget {
+          grid-row: 1 / span 2;
+        }
+
+        #analytical-workflows .workflow-nontarget {
+          border: 2px solid #000;
+        }
+
+        .workflow-overview-slide .workflow-nontarget img {
+          flex: 0 1 58%;
+          height: 58%;
+          width: 100%;
+        }
+
+        .workflow-overview-slide .workflow-lcuv {
+          background: transparent;
+        }
+
+        .workflow-overview-slide .workflow-lcuv .workflow-plots {
+          align-items: center;
+          display: grid;
+          flex: 0 0 48%;
+          height: 48%;
+          gap: 8px;
+          grid-template-columns: 1fr 1fr;
+          min-height: 0;
+          overflow: hidden;
+          width: 100%;
+        }
+
+        .workflow-overview-slide .workflow-lcuv .workflow-plots img {
+          height: 100%;
+          min-height: 0;
+          min-width: 0;
+          width: 100%;
+        }
+
+        .workflow-overview-slide .workflow-secraman {
+          background: transparent;
+        }
+
+        .workflow-overview-slide .workflow-secraman img {
+          flex: 0 1 52%;
+          height: 52%;
+          object-fit: cover;
+          object-position: center top;
+          width: 80%;
+        }
+
+        .workflow-overview-slide .workflow-lchrms {
+          background: transparent;
+          grid-column: 3;
+          grid-row: 1 / span 2;
+        }
+
+        .workflow-overview-slide .workflow-lchrms .workflow-identification {
+          align-items: center;
+          display: flex;
+          flex: 0 1 72%;
+          flex-direction: column;
+          min-height: 0;
+          width: 90%;
+        }
+
+        .workflow-overview-slide .workflow-lchrms .workflow-identification img {
+          display: block;
+          flex: 0 1 100%;
+          height: 100%;
+          max-height: 100%;
+          max-width: 100%;
+          min-height: 0;
+          object-fit: contain;
+          width: 100%;
+        }
+      </style>
+      <section class="slide workflow-overview-slide" id="analytical-workflows">
+        <h2>Workflows demonstrated using the StreamFind R package</h2>
+        <div class="slide-body">
+          <div class="workflow-overview">
+            <article class="workflow-card workflow-nontarget">
+              <img src="../assets/elrig_non_target_screening_process.jpeg"
+                alt="Process diagram for non-target screening">
+              <h3>Non-target Screening based on LC-HRMS</h3>
+            </article>
+            <article class="workflow-card workflow-lcuv">
+              <div class="workflow-plots">
+                <img src="../assets/elrig_lc_uv_chromatogram.png" alt="LC-UV chromatogram">
+                <img src="../assets/elrig_lc_uv_calibration.png" alt="LC-UV calibration curve">
+              </div>
+              <h3>LC-UV based quantification</h3>
+            </article>
+            <article class="workflow-card workflow-secraman">
+              <img src="../assets/elrig_sec_cers_instrument.png" alt="SEC-CERS analytical instrument">
+              <h3>Quality evaluation based on SEC-Raman</h3>
+            </article>
+            <article class="workflow-card workflow-lchrms">
+              <div class="workflow-identification">
+                <img src="../assets/hrms_ident.png" alt="LC-HRMS peak with monoclonal antibody identification">
+              </div>
+              <h3>Identification of monoclonal antibodies based on LC-HRMS</h3>
+            </article>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- MARK: R scripting and the Shiny GUI -->
+      <section class="slide" id="r-script-gui-slide">
+        <h2>The interface to the StreamFind R package</h2>
+        <div class="slide-body">
+          <div class="columns">
+            <div>
+              <h3>R scripting interface</h3>
+              <pre class="code-block language-r"><code>library(StreamFind)
+
+project &lt;- MassSpecEngine$new(
+  metadata = list(
+    name = "Example project",
+    author = "Ricardo Cunha"
+  )
+)
+
+workflow &lt;- Workflow(list(
+  Method_NonTargetAnalysis_FindFeatures(),
+  Method_NonTargetAnalysis_LoadFeaturesMS1(),
+  Method_NonTargetAnalysis_LoadFeaturesMS2()
+))
+
+project$Workflow &lt;- workflow
+project$run()</code></pre>
+            </div>
+            <div>
+              <h3>R Shiny GUI</h3>
+              <img src="../assets/shiny_gui_screenshot.jpeg" alt="StreamFind Shiny application interface"
+                style="width: 100%; height: auto;">
+              <p><strong>Same project model through a guided interface:</strong></p>
+              <ul>
+                <li>Configure metadata and working directory</li>
+                <li>Load analyses; assign replicate or blank groups</li>
+                <li>Assemble, validate, and run workflows</li>
+                <li>Inspect results, reports, and the audit trail</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- MARK: StreamFind friction -->
+      <section class="slide" id="streamfind-friction">
+        <h2>However, the StreamFind R package is still not accessible to everyone</h2>
+        <div class="slide-body">
+          <img class="full-slide-image" src="../assets/r_package_friction_summary.png" alt="StreamFind friction image">
+        </div>
+      </section>
+
+      <!-- MARK: CogniFlow project -->
+      <style>
+        #cogniflow .funding-logo {
+          bottom: 0;
+          position: absolute;
+          left: 0;
+          width: 25%;
+          z-index: 1;
+        }
+      </style>
+      <section class="slide" id="cogniflow">
+        <h2>Also accessible to practitioners in analytical laboratories</h2>
+        <div class="slide-body">
+          <img class="full-slide-image" src="../assets/cogniflow_overview_loop.webp" alt="CogniFlow overview image">
+          <img class="funding-logo" src="../assets/funded_by_mkulnv_nrw.svg"
+            alt="Funded by the Ministry of Culture and Science of North Rhine-Westphalia">
+        </div>
+      </section>
+
+
+      <!-- I want to add a slide about the world before AI and after AI and present the fact that AI is there and we need to use it, not to replace what we do but to empower ourselfs and improve the outcome of work -->
+      <section class="slide basic-slide" id="world-with-ai">
+        <h2>World Before and After AI</h2>
+
+      </section>
+
+
+      <!-- MARK: Can AI manage your analytical data? -->
+      <section class="slide text-image-stacked-slide" id="anthropic-slide">
+        <h2>Can AI manage your analytical data?</h2>
+        <div class="slide-body text-image-stacked">
+          <div class="layout-text">
+            <p>
+              Article: How Claude is accelerating protein design and analytical chemistry<br>
+              <a href="https://www.anthropic.com/research/Claude-accelerates-protein-design"
+                style="font-style: italic; font-size: 0.85em;">
+                https://www.anthropic.com/research/Claude-accelerates-protein-design
+              </a>
+            </p>
+          </div>
+          <img src="../assets/anthropic_article.png" alt="anthropic_article">
+        </div>
+      </section>
+
+
+      <!-- MARK: Why does control matters for FAIR analytical data processing? -->
+      <style>
+        #fair-risk-slide .fair-flow {
+          display: flex;
+          align-items: center;
+          gap: .5em;
+          margin: .8em 0 .4em;
+        }
+
+        #fair-risk-slide .fair-node {
+          background: #eef4fa;
+          border: 1px solid #c9dcee;
+          border-radius: .6em;
+          padding: .5em .7em;
+          text-align: center;
+          min-width: 0;
+          flex: 1.25 1 0;
+        }
+
+        #fair-risk-slide .fair-node svg {
+          width: 2.2em;
+          height: 2.2em;
+          color: #0a4d8c;
+        }
+
+        #fair-risk-slide .fair-node-label {
+          font-weight: 600;
+        }
+
+        #fair-risk-slide .fair-node-sub {
+          font-size: .8em;
+          color: #4a5a6a;
+        }
+
+        #fair-risk-slide .fair-node.agent {
+          border-color: #e5b9b9;
+        }
+
+        #fair-risk-slide .fair-node.agent.badged {
+          animation: risk-pulse 1.6s ease-in-out infinite;
+        }
+
+        @keyframes risk-pulse {
+
+          0%,
+          100% {
+            box-shadow: 0 0 0 0 rgba(163, 36, 36, 0);
+          }
+
+          50% {
+            box-shadow: 0 0 0 6px rgba(163, 36, 36, .18);
+          }
+        }
+
+        #fair-risk-slide .fair-badges {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: .4em;
+          margin-top: .5em;
+        }
+
+        #fair-risk-slide .fair-badge {
+          box-sizing: border-box;
+          flex: 1 1 100%;
+          max-width: 100%;
+          width: 100%;
+          background: #fdecec;
+          border: 1px solid #f2b8b8;
+          color: #a32424;
+          border-radius: .4em;
+          padding: .25em .5em;
+          text-align: left;
+          font-size: .8em;
+          line-height: 1.25;
+          opacity: 0;
+          transform: translateY(-.3em);
+          transition: opacity .3s, transform .3s;
+        }
+
+        #fair-risk-slide .fair-badge:last-child {
+          flex-basis: 100%;
+        }
+
+        #fair-risk-slide .fair-badge strong {
+          display: block;
+        }
+
+        #fair-risk-slide .fair-badge.show {
+          opacity: 1;
+          transform: none;
+        }
+
+        #fair-risk-slide .fair-link {
+          display: flex;
+          align-items: center;
+          flex: .35 1 0;
+          min-width: 1.5em;
+          color: #9fc0dd;
+          transition: color .3s;
+        }
+
+        #fair-risk-slide .fair-link::before {
+          content: "";
+          flex: 1 1 0;
+          height: 6px;
+          background: currentColor;
+        }
+
+        #fair-risk-slide .fair-link::after {
+          content: "";
+          width: 0;
+          height: 0;
+          margin-left: 2px;
+          border-top: 9px solid transparent;
+          border-bottom: 9px solid transparent;
+          border-left: 12px solid currentColor;
+        }
+
+        #fair-risk-slide .fair-link-bad {
+          color: #cf7a7a;
+        }
+
+        #fair-risk-slide .fair-fairbox {
+          background: #eef4fa;
+          border: 1px solid #c9dcee;
+          border-radius: .6em;
+          box-sizing: border-box;
+          padding: .5em .7em;
+          min-width: 0;
+          flex: 0 1 32%;
+        }
+
+        #fair-risk-slide .fair-fairbox-description {
+          font-size: .55em;
+          line-height: 1.25;
+          margin: .35em 0 .5em;
+          overflow-wrap: anywhere;
+        }
+
+        #fair-risk-slide .fair-fairbox .fair-chips {
+          display: flex;
+          flex-direction: column;
+          margin-top: .5em;
+          gap: .4em;
+        }
+
+        #fair-risk-slide .fair-fairbox .fair-chip {
+          flex: 1 1 auto;
+          min-width: 0;
+          position: relative;
+          transition: opacity .3s;
+        }
+
+        #fair-risk-slide .fair-fairbox .fair-chip span {
+          display: block;
+          font-size: .75em;
+        }
+
+        #fair-risk-slide .fair-fairbox .fair-chip.broken {
+          opacity: .4;
+        }
+
+        #fair-risk-slide .fair-fairbox .fair-chip {
+          text-align: center;
+        }
+
+        #fair-risk-slide .fair-fairbox .fair-chip.broken::after {
+          content: "";
+          position: absolute;
+          left: 18%;
+          right: 18%;
+          top: 50%;
+          height: 2px;
+          background: #a32424;
+          transform: rotate(-6deg);
+        }
+
+        #fair-risk-slide .fair-flow {
+          left: var(--side-gap);
+          margin: 0;
+          position: absolute;
+          right: var(--side-gap);
+          top: 50%;
+          transform: translateY(-50%);
+        }
+
+        #fair-risk-slide .fair-flow>.fair-node,
+        #fair-risk-slide .fair-flow>.fair-link,
+        #fair-risk-slide .fair-flow>.fair-fairbox {
+          opacity: 0;
+          transform: translateX(-.5em);
+          transition: opacity .35s ease, transform .35s ease;
+        }
+
+        #fair-risk-slide .fair-flow>.fair-fairbox {
+          transform: translateX(.5em);
+        }
+
+        #fair-risk-slide .fair-reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+
+        #fair-risk-slide .fair-chip {
+          opacity: 0;
+          transform: translateY(-.3em);
+          transition: opacity .3s ease, transform .3s ease;
+        }
+
+        #fair-risk-slide .fair-chip.fair-show {
+          opacity: 1;
+          transform: none;
+        }
+      </style>
+      <section class="slide" id="fair-risk-slide">
+        <h2>Why does control matter for FAIR analytical data processing?</h2>
+        <div class="fair-flow">
+          <div class="fair-node instrument">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M14 6h14l8 8v26a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V6z" fill="none" stroke="currentColor"
+                stroke-width="3" />
+              <path d="M21 20h8v16h-8z" fill="currentColor" opacity=".4" />
+            </svg>
+            <div class="fair-node-label">Measurement</div>
+            <div class="fair-node-sub">raw data + metadata</div>
+          </div>
+          <div class="fair-link" aria-hidden="true"></div>
+          <div class="fair-node agent">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="3" />
+              <circle cx="24" cy="24" r="4" fill="currentColor" />
+              <path d="M24 6v9M24 33v9M6 24h9M33 24h9" stroke="currentColor" stroke-width="3" />
+            </svg>
+            <div class="fair-node-label">Agentic vibe coding</div>
+            <div class="fair-badges">
+              <span class="fair-badge"><strong>Uncontrolled</strong>changes beyond intent</span>
+              <span class="fair-badge"><strong>Uncertain</strong>hides errors and assumptions</span>
+              <span class="fair-badge"><strong>Limited</strong>vendor-specific formats are not directly usable</span>
+            </div>
+          </div>
+          <div class="fair-link fair-link-bad" aria-hidden="true"></div>
+          <div class="fair-fairbox">
+            <div class="fair-node-label">FAIR expectations, broken</div>
+            <p class="fair-fairbox-description">
+              Analytical data processing should turn instrument measurements and experiment metadata into
+              <strong>validated, FAIR results</strong> — a goal that is hard to achieve consistently today.
+            </p>
+            <div class="fair-chips fair-chips-risk">
+              <span class="fair-chip"><span class="fair-chip-label"><strong>F</strong>indable</span><span>traceable
+                  data</span></span>
+              <span class="fair-chip"><span class="fair-chip-label"><strong>A</strong>ccessible</span><span>usable by
+                  others</span></span>
+              <span class="fair-chip"><span class="fair-chip-label"><strong>I</strong>nteroperable</span><span>standard
+                  formats</span></span>
+              <span class="fair-chip"><span class="fair-chip-label"><strong>R</strong>eusable</span><span>reproducible
+                  results</span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--   -->
+      <section class="slide basic-slide" id="t1">
+
+      </section>
+
+      <!--   -->
+      <section class="slide basic-slide" id="t2">
+
+      </section>
+
+
+
+
+      <!-- Starter content slide; expand this deck from here. -->
+      <section class="slide basic-slide" id="talk-outline">
+        <h2>CogniFlow pragmatisch umsetzen</h2>
+        <div class="slide-body">
+          <p>Datenverarbeitungsalgorithmen schnell einsetzen, Pipelines orchestrieren und KI FAIR-konform nutzen.</p>
+        </div>
+      </section>
+
+      <section class="slide thank-you-slide">
+        <img class="banner-background" src="../assets/template/title-background.jpg" alt="">
+        <h2></h2>
+        <p></p>
+        <div class="thank-you-visit"><span></span><br><strong></strong></div>
+        <img class="thank-you-qr" src="../assets/project_qr.png" alt="QR code for the streamfind project">
+        <div class="thank-you-author"><strong></strong><span></span></div>
+        <div class="thank-you-funding-note">Die Institute der JRF werden vom<br>Land NRW institutionell gefördert</div>
+        <div class="title-logo iuta" aria-hidden="true"></div>
+        <div class="title-logo ude" aria-hidden="true"></div>
+        <div class="title-logo jrf" aria-hidden="true"></div>
+        <div class="thank-you-funding"><span>Funded by:</span>
+          <div class="thank-you-funding-logos"><img src="../assets/eu_funding.jpg"
+              alt="European Union and NextGenerationEU funding mark"><img src="../assets/bmftr_logo.png"
+              alt="BMFTR logo"><img src="../assets/funded_by_mkulnv_nrw.svg"
+              alt="Ministerium für Kultur und Wissenschaft des Landes Nordrhein-Westfalen"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <template id="slide-chrome-template">
+    <div class="slide-chrome">
+      <img class="slide-logo" src="../assets/template/iuta-logo.png" alt="IUTA">
+      <div class="slide-footer">
+        <span class="metadata-left"></span>
+        <span class="center metadata-footer"></span>
+        <span class="number"></span>
+      </div>
+    </div>
+  </template>
+
+  <script src="../assets/template/vendor/reveal.js/reveal.js"></script>
+  <script>
+    function metadata(name) {
+      var node = document.querySelector('meta[name="' + name + '"]');
+      return node ? node.content : '';
+    }
+
+    var presentation = {
+      title: metadata('presentation-title'),
+      author: metadata('author'),
+      email: metadata('author-email'),
+      date: metadata('presentation-date'),
+      event: metadata('presentation-event'),
+      affiliation: metadata('presentation-affiliation'),
+      thankYou: metadata('presentation-thank-you'),
+      thankYouSubtitle: metadata('presentation-thank-you-subtitle'),
+      projectLink: metadata('presentation-project-link')
+    };
+
+    document.title = presentation.title;
+    document.querySelector('#title-slide .title').textContent = presentation.title;
+    document.querySelector('#title-slide .title-date').textContent = presentation.date;
+    document.querySelector('#title-slide .title-event').textContent = presentation.event;
+    document.querySelector('#title-slide .title-location').textContent = metadata('presentation-location');
+    document.querySelector('#title-slide .title-speakers').textContent = presentation.author;
+    document.querySelector('#title-slide .title-affiliations').textContent = presentation.affiliation;
+    document.querySelector('.thank-you-slide h2').textContent = presentation.thankYou;
+    document.querySelector('.thank-you-slide p').textContent = presentation.thankYouSubtitle;
+    document.querySelector('.thank-you-slide .thank-you-visit span').textContent = presentation.thankYouSubtitle;
+    document.querySelector('.thank-you-slide .thank-you-visit strong').textContent = presentation.projectLink;
+    document.querySelector('.thank-you-slide .thank-you-author strong').textContent =
+      [presentation.author, presentation.email].filter(Boolean).join(' | ');
+    document.querySelector('.thank-you-slide .thank-you-author span').textContent = presentation.affiliation;
+
+    var chromeTemplate = document.querySelector('#slide-chrome-template');
+    document.querySelectorAll('.reveal .slides section.slide:not(.thank-you-slide)').forEach(function (slide) {
+      var chrome = chromeTemplate.content.cloneNode(true);
+      slide.insertBefore(chrome, slide.querySelector(':scope > .slide-body') || slide.children[1]);
+    });
+    document.querySelectorAll('.metadata-left').forEach(function (node) {
+      node.textContent = [presentation.date, presentation.event].filter(Boolean).join(' | ');
+    });
+    document.querySelectorAll('.metadata-footer').forEach(function (node) {
+      node.textContent = [presentation.author, presentation.email].filter(Boolean).join(' | ');
+    });
+
+    Reveal.initialize({
+      controls: false, progress: false, hash: true, history: true,
+      keyboard: true, overview: false, view: 'scroll', center: false, transition: 'none',
+      slideNumber: 'c/t', width: 1920, height: 1080, margin: 0.04
+    });
+    function syncSlideNumber() {
+      document.querySelectorAll('.slide-footer .number').forEach(function (node) {
+        node.textContent = Reveal.getIndices().h + 1;
+      });
+    }
+    Reveal.on('ready', syncSlideNumber);
+    Reveal.on('slidechanged', syncSlideNumber);
+
+    Reveal.on('ready', function () {
+      revealFairRisk();
+    });
+    Reveal.on('slidechanged', function () {
+      revealFairRisk();
+    });
+
+    var fairTimers = [];
+    function revealFairRisk() {
+      fairTimers.forEach(clearTimeout);
+      fairTimers = [];
+      var slide = document.getElementById('fair-risk-slide');
+      if (!slide) return;
+
+      var instrument = slide.querySelector('.fair-node.instrument');
+      var agent = slide.querySelector('.fair-node.agent');
+      var links = Array.prototype.slice.call(slide.querySelectorAll('.fair-link'));
+      var fairbox = slide.querySelector('.fair-fairbox');
+      var badges = Array.prototype.slice.call(slide.querySelectorAll('.fair-badge'));
+      var chips = Array.prototype.slice.call(slide.querySelectorAll('.fair-chip'));
+      var revealables = [instrument, links[0], agent, badges[0], badges[1], badges[2], links[1], fairbox];
+
+      revealables.forEach(function (element) {
+        if (element) element.classList.remove('fair-reveal');
+      });
+      chips.forEach(function (chip) {
+        chip.classList.remove('fair-show');
+        chip.classList.remove('broken');
+      });
+
+      if (Reveal.getCurrentSlide() !== slide) return;
+
+      revealables.forEach(function (element, index) {
+        if (!element) return;
+        fairTimers.push(setTimeout(function () {
+          if (Reveal.getCurrentSlide() !== slide) return;
+          element.classList.add('fair-reveal');
+          if (element === badges[0] || element === badges[1] || element === badges[2]) {
+            element.classList.add('show');
+          }
+        }, index * 500));
+      });
+
+      chips.forEach(function (chip, index) {
+        fairTimers.push(setTimeout(function () {
+          if (Reveal.getCurrentSlide() !== slide) return;
+          chip.classList.add('fair-show', 'broken');
+        }, 4100 + index * 500));
+      });
+    }
+  </script>
+</body>
+
+</html>

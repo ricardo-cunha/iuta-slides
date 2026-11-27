@@ -515,6 +515,23 @@ code {
    display: block;
 }
 
+.thank-you-slide .title-logo.ude,
+.thank-you-slide .title-logo.jrf {
+   bottom: 10%;
+}
+
+.thank-you-slide .thank-you-funding-note {
+   bottom: 5%;
+   color: #000000;
+   font-size: .5em;
+   line-height: 1.2;
+   position: absolute;
+   right: 4.5%;
+   text-align: center;
+   width: 24%;
+   z-index: 2;
+}
+
 /* ============================================================================
    MARK: 6. Responsive overrides
    ============================================================================ */

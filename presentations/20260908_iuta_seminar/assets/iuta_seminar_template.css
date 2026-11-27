@@ -566,6 +566,23 @@ Same branded treatment as slides.html.
    display: block;
 }
 
+.thank-you-slide .title-logo.ude,
+.thank-you-slide .title-logo.jrf {
+   bottom: 10%;
+}
+
+.thank-you-slide .thank-you-funding-note {
+   bottom: 5%;
+   color: #000000;
+   font-size: .5em;
+   line-height: 1.2;
+   position: absolute;
+   right: 4.5%;
+   text-align: center;
+   width: 24%;
+   z-index: 2;
+}
+
 /* ============================================================================
    7. Responsive overrides
    ============================================================================ */
@@ -618,5 +635,17 @@ Same branded treatment as slides.html.
       height: 84px;
       right: 64px;
       width: 84px;
+   }
+
+   .thank-you-slide .title-logo.ude,
+   .thank-you-slide .title-logo.jrf {
+      bottom: 48px;
+   }
+
+   .thank-you-slide .thank-you-funding-note {
+      bottom: 8px;
+      font-size: .28em;
+      right: 20px;
+      width: 240px;
    }
 }

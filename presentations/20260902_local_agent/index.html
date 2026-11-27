@@ -1407,6 +1407,7 @@ function ensureThankYouSlides() {
     slide.innerHTML = [
       '<div class="iuta-thank-you-message">' + escapeHtml(message) + '</div>',
       '<div class="iuta-thank-you-path">Slides: <code>\\\\10.89.11.34\\Mitarbeitende\\Cunha\\slides</code></div>',
+      '<div class="iuta-thank-you-funding-note">Die Institute der JRF werden vom<br>Land NRW institutionell gefördert</div>',
       '<img class="iuta-thank-you-logo-iuta" alt="IUTA" src="' + escapeHtml(assetUrl("title-logo-iuta")) + '" />',
       '<img class="iuta-thank-you-logo-ude" alt="Universitat Duisburg-Essen" src="' + escapeHtml(assetUrl("title-logo-ude")) + '" />',
       '<img class="iuta-thank-you-logo-jrf" alt="Johannes-Rau-Forschungsgemeinschaft" src="' + escapeHtml(assetUrl("title-logo-jrf")) + '" />'
@@ -1556,14 +1557,16 @@ Reveal.initialize({
 .reveal .slides section.slide.iuta-thank-you-slide .iuta-thank-you-logo-ude,
 .reveal .slides section.slide.iuta-thank-you-slide .iuta-thank-you-logo-jrf { display: block; object-fit: contain; position: absolute; z-index: 1; }
 .reveal .slides section.slide.iuta-thank-you-slide .iuta-thank-you-logo-iuta { height: 13.7143%; left: 4.3408%; top: 4.5714%; width: 17.2026%; }
-.reveal .slides section.slide.iuta-thank-you-slide .iuta-thank-you-logo-ude { bottom: 2.5714%; height: 15.4286%; right: 17.0418%; width: 8.6817%; }
-.reveal .slides section.slide.iuta-thank-you-slide .iuta-thank-you-logo-jrf { bottom: 1.4286%; height: 15.4286%; right: 7.3955%; width: 8.6817%; }
+.reveal .slides section.slide.iuta-thank-you-slide .iuta-thank-you-logo-ude { bottom: 10%; height: 15.4286%; right: 17.0418%; width: 8.6817%; }
+.reveal .slides section.slide.iuta-thank-you-slide .iuta-thank-you-logo-jrf { bottom: 10%; height: 15.4286%; right: 7.3955%; width: 8.6817%; }
+.reveal .slides section.slide.iuta-thank-you-slide .iuta-thank-you-funding-note { bottom: 5%; color: #000000; font-size: .5em; line-height: 1.2; position: absolute; right: 4.5%; text-align: center; width: 24%; z-index: 2; }
 @media (max-width: 900px) {
   .reveal .slides section.slide.iuta-thank-you-slide { background-position: center, center; background-size: cover, cover; padding: 0 40px; }
   .reveal .slides section.slide.iuta-thank-you-slide .iuta-thank-you-message { font-size: 1.18em; max-width: calc(100% - 80px); width: calc(100% - 80px); }
   .reveal .slides section.slide.iuta-thank-you-slide .iuta-thank-you-logo-iuta { height: 76px; left: 32px; top: 24px; width: 170px; }
-  .reveal .slides section.slide.iuta-thank-you-slide .iuta-thank-you-logo-ude { bottom: 14px; height: 84px; right: 156px; width: 84px; }
-  .reveal .slides section.slide.iuta-thank-you-slide .iuta-thank-you-logo-jrf { bottom: 8px; height: 84px; right: 64px; width: 84px; }
+  .reveal .slides section.slide.iuta-thank-you-slide .iuta-thank-you-logo-ude { bottom: 48px; height: 84px; right: 156px; width: 84px; }
+  .reveal .slides section.slide.iuta-thank-you-slide .iuta-thank-you-logo-jrf { bottom: 48px; height: 84px; right: 64px; width: 84px; }
+  .reveal .slides section.slide.iuta-thank-you-slide .iuta-thank-you-funding-note { bottom: 8px; font-size: .28em; right: 20px; width: 240px; }
   .reveal .llm-visual-card { height: auto; }
   .reveal .iuta-centered-content { left: 32px; position: relative; right: auto; top: auto; transform: none; }
 }
