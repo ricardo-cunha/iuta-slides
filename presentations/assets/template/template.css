@@ -590,4 +590,5 @@ code {
 /* Syntax highlighting: color function calls differently */
 code .hljs-title.function_ {
    color: #e6c07b;
+   font-weight: 700;
 }

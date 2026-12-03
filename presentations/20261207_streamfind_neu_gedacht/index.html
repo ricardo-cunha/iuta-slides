@@ -5,14 +5,14 @@
   <meta charset="utf-8">
   <meta name="author" content="Ricardo Cunha">
   <meta name="author-email" content="cunha@iuta.de">
-  <meta name="presentation-title" content="streamfind neu gedacht als CogniFlow prototype">
-  <meta name="presentation-date" content="2026-12-07">
+  <meta name="presentation-title" content="streamfind neu gedacht: CogniFlow">
+  <meta name="presentation-date" content="7. Dezember 2026">
   <meta name="presentation-event" content="Erster CogniFlow Workshop">
   <meta name="presentation-location" content="Duisburg">
   <meta name="presentation-affiliation"
-    content="Institut fur Umwelt &amp; Energie, Technik &amp; Analytik e. V. (IUTA)">
-  <meta name="presentation-thank-you" content="Thank you for your attention">
-  <meta name="presentation-thank-you-subtitle" content="Visit the project in">
+    content="Institut für Umwelt &amp; Energie, Technik &amp; Analytik e. V. (IUTA)">
+  <meta name="presentation-thank-you" content="Vielen Dank!">
+  <meta name="presentation-thank-you-subtitle" content="Besuchen Sie das Projekt unter">
   <meta name="presentation-project-link" content="streamfind.odea-project.org">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title></title>
@@ -22,6 +22,8 @@
   <link rel="stylesheet" href="../assets/template/vendor/highlight.js/atom-one-dark.min.css">
   <link rel="stylesheet" href="../assets/template/template.css">
   <link rel="stylesheet" href="../assets/template/layouts.css">
+  <script src="../assets/d3.min.js"></script>
+  <script src="assets/streamfind_ontology_graph.js"></script>
   <style>
     #title-slide .title-subtitle {
       color: #fff;
@@ -53,39 +55,153 @@
       </section>
 
 
-      <!-- Challenge question from Nitrozon project (report in tmp\IGF-FV 20478 N_Abschlussbericht_Nitr-O-zon_final_JH_UR.pdf) about study formation of nitrosamines and reveal potential precursors during advanced wastewater treatment with Ozone - second row after the question, list relevant steps taken: LC-MS/MS quantification, LC-HRMS NTS, custom processing of MS2 data for finding diagnostic traces as leads for direct precursors of nitrosamines formation.  -->
+      <!-- MARK: Nitr-O-Zon: die Herausforderung -->
+      <style>
+        #nitrozon-challenge>.slide-body {
+          display: grid;
+          gap: .8em;
+          grid-template-rows: auto 1fr;
+          justify-content: stretch;
+        }
+
+        #nitrozon-challenge .nitrozon-intro {
+          min-width: 0;
+        }
+
+        #nitrozon-challenge .nitrozon-question {
+          color: var(--blue);
+          font-size: .9em;
+          font-weight: 600;
+          line-height: 1.18;
+          margin: 0;
+        }
+
+        #nitrozon-challenge .nitrozon-steps {
+          align-content: center;
+          align-items: start;
+          display: grid;
+          gap: 1.5em;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          height: 100%;
+          min-height: 0;
+        }
+
+        #nitrozon-challenge .nitrozon-step {
+          border-top: 3px solid var(--blue);
+          display: flex;
+          flex-direction: column;
+          gap: .25em;
+          min-width: 0;
+          padding-top: .45em;
+        }
+
+        #nitrozon-challenge .nitrozon-step-number {
+          color: var(--blue);
+          font-size: .42em;
+          font-weight: 700;
+          letter-spacing: .04em;
+        }
+
+        #nitrozon-challenge .nitrozon-step h3 {
+          font-size: .64em;
+          line-height: 1.15;
+          margin: 0;
+        }
+
+        #nitrozon-challenge .nitrozon-step p {
+          font-size: .46em;
+          line-height: 1.28;
+          margin: 0;
+          max-width: 95%;
+        }
+
+        #nitrozon-challenge .nitrozon-step figure {
+          align-items: center;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          margin: .15em 0 0;
+          min-height: 0;
+        }
+
+        #nitrozon-challenge .nitrozon-step img {
+          background: #fff;
+          display: block;
+          max-height: 275px;
+          width: 100%;
+          height: auto;
+          object-fit: contain;
+        }
+      </style>
       <section class="slide basic-slide" id="nitrozon-challenge">
-        <h2>Nitr-O-Zon challenge</h2>
-
+        <h2>Nitr-O-Zon: die Herausforderung</h2>
+        <div class="slide-body">
+          <div class="nitrozon-intro">
+            <p class="nitrozon-question">Welche Abwasserinhaltsstoffe bilden bei der Ozonung Nitrosamine, und welche
+              sind direkte Vorläufer?</p>
+          </div>
+          <div class="nitrozon-steps" aria-label="Analytische Schritte des Projekts">
+            <div class="nitrozon-step">
+              <span class="nitrozon-step-number">01</span>
+              <h3>LC-MS/MS-Quantifizierung</h3>
+              <p>Zielnitrosamine vor und nach der Ozonung bestimmen.</p>
+              <figure>
+                <img src="assets/nitrozon_figure_51_campaign_a.png"
+                  alt="LC-MS/MS-Quantifizierungsergebnisse aus Kampagne A: Konzentrationsänderungen von NDBA, NDMA und NMOR nach der Ozonung in den Proben A1 bis A4.">
+              </figure>
+            </div>
+            <div class="nitrozon-step">
+              <span class="nitrozon-step-number">02</span>
+              <h3>LC-HRMS-NTS</h3>
+              <p>Probenmerkmale vor und nach dem Ozonungsschritt vergleichen.</p>
+              <figure>
+                <img src="assets/nitrozon_nts_workflow.png"
+                  alt="Workflow mit dem R-Paket ntsIUTA zur Erzeugung von Merkmalen, Suspect-Screening, Priorisierung von Merkmalen, Prüfung von MS/MS-Fragmenten und -Verlusten sowie Berichterstellung.">
+              </figure>
+            </div>
+            <div class="nitrozon-step">
+              <span class="nitrozon-step-number">03</span>
+              <h3>MS²-Spurenanalyse</h3>
+              <p>Diagnostische Fragmente finden, die auf mögliche direkte Vorläufer hinweisen.</p>
+              <figure>
+                <img src="assets/nitrozon_ms2_workflow.png"
+                  alt="MS²-Verarbeitungsworkflow zur Priorisierung diagnostischer Fragmentmassen und Bestätigung des Vorhandenseins oder Verlusts von Fragmenten mithilfe von Formelzuordnungen und Massendifferenzspuren.">
+              </figure>
+            </div>
+          </div>
+        </div>
       </section>
 
 
-      <!-- Use figure presentations\assets\streamfind_motivation_lab.png as full slide to illustrate the challenge as an abstract way -->
-      <section class="slide basic-slide" id="figure-challenge">
-        <h2>There is so much mouse clicks that one can keep in memory</h2>
-
+      <!-- MARK: Zu viele Mausklicks -->
+      <section class="slide" id="figure-challenge">
+        <h2>Zu viele Mausklicks</h2>
+        <div class="slide-body">
+          <img class="full-slide-image" src="../assets/streamfind_motivation_lab.png"
+            alt="Abstrakte Darstellung der vielen manuellen Klicks und Arbeitsschritte in analytischen Software-Workflows.">
+        </div>
       </section>
 
 
-      <!-- MARK: StreamFind project -->
+      <!-- MARK: StreamFind-Projekt (01.09.2022–31.08.2025) -->
       <section class="slide" id="streamfind-logo-slide">
-        <h2>StreamFind (01.09.2022 - 31.08.2025)</h2>
+        <h2>StreamFind-Projekt (01.09.2022–31.08.2025)</h2>
         <div class="slide-body">
-          <img class="full-slide-image" src="../assets/streamfind_project.png" alt="StreamFind project image">
+          <img class="full-slide-image" src="../assets/streamfind_project.png" alt="Projektübersicht zu StreamFind">
         </div>
       </section>
 
 
-      <!-- MARK: The StreamFind plan -->
+      <!-- MARK: StreamFind-R-Paket -->
       <section class="slide" id="streamfind-plan-slide">
-        <h2>StreamFind R package</h2>
+        <h2>StreamFind-R-Paket</h2>
         <div class="slide-body">
-          <img class="full-slide-image" src="../assets/streamfind_plan.png" alt="StreamFind plan image">
+          <img class="full-slide-image" src="../assets/streamfind_plan.png" alt="Projektplan zu StreamFind">
         </div>
       </section>
 
 
-      <!-- MARK: StreamFind Analytical Workflows -->
+      <!-- MARK: Arbeitsabläufe mit dem StreamFind-R-Paket -->
       <style>
         .workflow-overview-slide .workflow-overview {
           display: grid;
@@ -192,48 +308,49 @@
         }
       </style>
       <section class="slide workflow-overview-slide" id="analytical-workflows">
-        <h2>Workflows demonstrated using the StreamFind R package</h2>
+        <h2>Arbeitsabläufe mit dem StreamFind-R-Paket</h2>
         <div class="slide-body">
           <div class="workflow-overview">
             <article class="workflow-card workflow-nontarget">
               <img src="../assets/elrig_non_target_screening_process.jpeg"
-                alt="Process diagram for non-target screening">
-              <h3>Non-target Screening based on LC-HRMS</h3>
+                alt="Prozessdiagramm zum Nichtzielstoff-Screening">
+              <h3>NTS mit LC-HRMS</h3>
             </article>
             <article class="workflow-card workflow-lcuv">
               <div class="workflow-plots">
-                <img src="../assets/elrig_lc_uv_chromatogram.png" alt="LC-UV chromatogram">
-                <img src="../assets/elrig_lc_uv_calibration.png" alt="LC-UV calibration curve">
+                <img src="../assets/elrig_lc_uv_chromatogram.png" alt="LC-UV-Chromatogramm">
+                <img src="../assets/elrig_lc_uv_calibration.png" alt="LC-UV-Kalibrierkurve">
               </div>
-              <h3>LC-UV based quantification</h3>
+              <h3>LC-UV-Quantifizierung</h3>
             </article>
             <article class="workflow-card workflow-secraman">
-              <img src="../assets/elrig_sec_cers_instrument.png" alt="SEC-CERS analytical instrument">
-              <h3>Quality evaluation based on SEC-Raman</h3>
+              <img src="../assets/elrig_sec_cers_instrument.png" alt="SEC-CERS-Analysengerät">
+              <h3>SEC-Raman-Qualität</h3>
             </article>
             <article class="workflow-card workflow-lchrms">
               <div class="workflow-identification">
-                <img src="../assets/hrms_ident.png" alt="LC-HRMS peak with monoclonal antibody identification">
+                <img src="../assets/hrms_ident.png"
+                  alt="LC-HRMS-Peak zur Identifizierung eines monoklonalen Antikörpers">
               </div>
-              <h3>Identification of monoclonal antibodies based on LC-HRMS</h3>
+              <h3>mAb-Analyse mit LC-HRMS</h3>
             </article>
           </div>
         </div>
       </section>
 
 
-      <!-- MARK: R scripting and the Shiny GUI -->
+      <!-- MARK: StreamFind-R-Paket: Benutzeroberfläche -->
       <section class="slide" id="r-script-gui-slide">
-        <h2>The interface to the StreamFind R package</h2>
+        <h2>StreamFind-R-Paket: Benutzeroberfläche</h2>
         <div class="slide-body">
           <div class="columns">
             <div>
-              <h3>R scripting interface</h3>
+              <h3>R-Skriptschnittstelle</h3>
               <pre class="code-block language-r"><code>library(StreamFind)
 
 project &lt;- MassSpecEngine$new(
   metadata = list(
-    name = "Example project",
+    name = "Beispielprojekt",
     author = "Ricardo Cunha"
   )
 )
@@ -248,15 +365,15 @@ project$Workflow &lt;- workflow
 project$run()</code></pre>
             </div>
             <div>
-              <h3>R Shiny GUI</h3>
-              <img src="../assets/shiny_gui_screenshot.jpeg" alt="StreamFind Shiny application interface"
+              <h3>R-Shiny-Oberfläche</h3>
+              <img src="../assets/shiny_gui_screenshot.jpeg" alt="Benutzeroberfläche der StreamFind-Shiny-Anwendung"
                 style="width: 100%; height: auto;">
-              <p><strong>Same project model through a guided interface:</strong></p>
+              <p><strong>Dasselbe Projektmodell über eine geführte Oberfläche:</strong></p>
               <ul>
-                <li>Configure metadata and working directory</li>
-                <li>Load analyses; assign replicate or blank groups</li>
-                <li>Assemble, validate, and run workflows</li>
-                <li>Inspect results, reports, and the audit trail</li>
+                <li>Metadaten und Arbeitsverzeichnis konfigurieren</li>
+                <li>Analysen laden und Replikat- oder Blindwertgruppen zuordnen</li>
+                <li>Arbeitsabläufe zusammenstellen, validieren und ausführen</li>
+                <li>Ergebnisse, Berichte und Änderungsprotokoll prüfen</li>
               </ul>
             </div>
           </div>
@@ -264,15 +381,16 @@ project$run()</code></pre>
       </section>
 
 
-      <!-- MARK: StreamFind friction -->
+      <!-- MARK: StreamFind-R-Paket: hohe Einstiegshürden -->
       <section class="slide" id="streamfind-friction">
-        <h2>However, the StreamFind R package is still not accessible to everyone</h2>
+        <h2>StreamFind-R-Paket: hohe Einstiegshürden</h2>
         <div class="slide-body">
-          <img class="full-slide-image" src="../assets/r_package_friction_summary.png" alt="StreamFind friction image">
+          <img class="full-slide-image" src="../assets/r_package_friction_summary.png"
+            alt="Hürden bei der Nutzung des StreamFind-R-Pakets">
         </div>
       </section>
 
-      <!-- MARK: CogniFlow project -->
+      <!-- MARK: CogniFlow für analytische Labore -->
       <style>
         #cogniflow .funding-logo {
           bottom: 0;
@@ -283,41 +401,46 @@ project$run()</code></pre>
         }
       </style>
       <section class="slide" id="cogniflow">
-        <h2>Also accessible to practitioners in analytical laboratories</h2>
+        <h2>CogniFlow für analytische Labore</h2>
         <div class="slide-body">
-          <img class="full-slide-image" src="../assets/cogniflow_overview_loop.webp" alt="CogniFlow overview image">
+          <img class="full-slide-image" src="../assets/cogniflow_overview_loop.webp"
+            alt="Übersicht des CogniFlow-Projekts">
           <img class="funding-logo" src="../assets/funded_by_mkulnv_nrw.svg"
-            alt="Funded by the Ministry of Culture and Science of North Rhine-Westphalia">
+            alt="Gefördert durch das Ministerium für Kultur und Wissenschaft des Landes Nordrhein-Westfalen">
         </div>
       </section>
 
 
       <!-- I want to add a slide about the world before AI and after AI and present the fact that AI is there and we need to use it, not to replace what we do but to empower ourselfs and improve the outcome of work -->
-      <section class="slide basic-slide" id="world-with-ai">
-        <h2>World Before and After AI</h2>
-
+      <!-- MARK: Die Welt vor und nach der KI -->
+      <section class="slide" id="world-with-ai">
+        <h2>Die Welt vor und nach der KI</h2>
+        <div class="slide-body">
+          <img class="full-slide-image" src="../assets/ai_before_after_lab_workflow.png"
+            alt="Illustration: manuelle Laborarbeit vor der KI und produktivere, kontrollierte KI-Unterstützung mit menschlicher Prüfung und nachvollziehbarer Provenienz">
+        </div>
       </section>
 
 
-      <!-- MARK: Can AI manage your analytical data? -->
+      <!-- MARK: Kann KI Ihre Analysedaten verwalten? -->
       <section class="slide text-image-stacked-slide" id="anthropic-slide">
-        <h2>Can AI manage your analytical data?</h2>
+        <h2>Kann KI Ihre Analysedaten verwalten?</h2>
         <div class="slide-body text-image-stacked">
           <div class="layout-text">
             <p>
-              Article: How Claude is accelerating protein design and analytical chemistry<br>
+              Artikel: Wie Claude Protein-Design und analytische Chemie beschleunigt (englisch)<br>
               <a href="https://www.anthropic.com/research/Claude-accelerates-protein-design"
                 style="font-style: italic; font-size: 0.85em;">
                 https://www.anthropic.com/research/Claude-accelerates-protein-design
               </a>
             </p>
           </div>
-          <img src="../assets/anthropic_article.png" alt="anthropic_article">
+          <img src="../assets/anthropic_article.png" alt="Abbildung zum Artikel über Claude und analytische Chemie">
         </div>
       </section>
 
 
-      <!-- MARK: Why does control matters for FAIR analytical data processing? -->
+      <!-- MARK: Warum braucht FAIR-konforme Analytik Kontrolle? -->
       <style>
         #fair-risk-slide .fair-flow {
           display: flex;
@@ -533,7 +656,7 @@ project$run()</code></pre>
         }
       </style>
       <section class="slide" id="fair-risk-slide">
-        <h2>Why does control matter for FAIR analytical data processing?</h2>
+        <h2>Warum braucht FAIR-konforme Analytik Kontrolle?</h2>
         <div class="fair-flow">
           <div class="fair-node instrument">
             <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -541,8 +664,8 @@ project$run()</code></pre>
                 stroke-width="3" />
               <path d="M21 20h8v16h-8z" fill="currentColor" opacity=".4" />
             </svg>
-            <div class="fair-node-label">Measurement</div>
-            <div class="fair-node-sub">raw data + metadata</div>
+            <div class="fair-node-label">Messung</div>
+            <div class="fair-node-sub">Rohdaten + Metadaten</div>
           </div>
           <div class="fair-link" aria-hidden="true"></div>
           <div class="fair-node agent">
@@ -551,40 +674,758 @@ project$run()</code></pre>
               <circle cx="24" cy="24" r="4" fill="currentColor" />
               <path d="M24 6v9M24 33v9M6 24h9M33 24h9" stroke="currentColor" stroke-width="3" />
             </svg>
-            <div class="fair-node-label">Agentic vibe coding</div>
+            <div class="fair-node-label">Programmierung mit KI-Agenten</div>
             <div class="fair-badges">
-              <span class="fair-badge"><strong>Uncontrolled</strong>changes beyond intent</span>
-              <span class="fair-badge"><strong>Uncertain</strong>hides errors and assumptions</span>
-              <span class="fair-badge"><strong>Limited</strong>vendor-specific formats are not directly usable</span>
+              <span class="fair-badge"><strong>Unkontrolliert</strong>Änderungen über den Auftrag hinaus</span>
+              <span class="fair-badge"><strong>Unsicher</strong>Fehler und Annahmen bleiben verborgen</span>
+              <span class="fair-badge"><strong>Eingeschränkt</strong>Herstellerspezifische Formate sind nicht direkt
+                nutzbar</span>
             </div>
           </div>
           <div class="fair-link fair-link-bad" aria-hidden="true"></div>
           <div class="fair-fairbox">
-            <div class="fair-node-label">FAIR expectations, broken</div>
+            <div class="fair-node-label">FAIR-Anforderungen nicht erfüllt</div>
             <p class="fair-fairbox-description">
-              Analytical data processing should turn instrument measurements and experiment metadata into
-              <strong>validated, FAIR results</strong> — a goal that is hard to achieve consistently today.
+              Die Analysedatenverarbeitung sollte Messungen und Versuchsmetadaten in
+              <strong>validierte, FAIR-konforme Ergebnisse</strong> überführen – ein Ziel, das heute nur schwer
+              durchgängig erreicht wird.
             </p>
             <div class="fair-chips fair-chips-risk">
-              <span class="fair-chip"><span class="fair-chip-label"><strong>F</strong>indable</span><span>traceable
-                  data</span></span>
-              <span class="fair-chip"><span class="fair-chip-label"><strong>A</strong>ccessible</span><span>usable by
-                  others</span></span>
-              <span class="fair-chip"><span class="fair-chip-label"><strong>I</strong>nteroperable</span><span>standard
-                  formats</span></span>
-              <span class="fair-chip"><span class="fair-chip-label"><strong>R</strong>eusable</span><span>reproducible
-                  results</span></span>
+              <span class="fair-chip"><span class="fair-chip-label"><strong>F</strong> –
+                  Auffindbar</span><span>nachvollziehbare
+                  Daten</span></span>
+              <span class="fair-chip"><span class="fair-chip-label"><strong>A</strong> – Zugänglich</span><span>für
+                  andere
+                  nutzbar</span></span>
+              <span class="fair-chip"><span class="fair-chip-label"><strong>I</strong> –
+                  Interoperabel</span><span>standardisierte
+                  Formate</span></span>
+              <span class="fair-chip"><span class="fair-chip-label"><strong>R</strong> –
+                  Wiederverwendbar</span><span>reproduzierbare
+                  Ergebnisse</span></span>
             </div>
           </div>
         </div>
       </section>
 
-      <!--   -->
-      <section class="slide basic-slide" id="t1">
 
+      <!-- MARK: Reproduzierbar? Kommt ganz auf die Vibes an -->
+      <style>
+        #vibe-coding-slide .vibe-coding-body {
+          display: grid;
+          gap: .3em;
+          grid-template-rows: minmax(0, 1fr) auto;
+          min-height: 0;
+        }
+
+        #vibe-coding-slide video {
+          align-self: center;
+          display: block;
+          justify-self: center;
+          max-height: 100%;
+          max-width: 100%;
+        }
+
+        #vibe-coding-slide .vibe-coding-source {
+          color: #657587;
+          font-size: .46em;
+          margin: 0;
+          text-align: right;
+        }
+
+        #vibe-coding-slide .vibe-coding-source a {
+          color: #0a4d8c;
+        }
+      </style>
+      <section class="slide" id="vibe-coding-slide">
+        <h2>Reproduzierbar? Kommt ganz auf die Vibes an</h2>
+        <div class="slide-body vibe-coding-body">
+          <video loop muted playsinline preload="metadata" aria-label="Chaotische Szene zum Vibe Coding">
+            <source src="../assets/chaotic_vibe_coding.mp4" type="video/mp4">
+          </video>
+          <p class="vibe-coding-source">Videoquelle: <a href="https://uk.linkedin.com/company/lazy-programmer"
+              target="_blank" rel="noopener noreferrer">Lazy Programmer auf LinkedIn</a></p>
+        </div>
+      </section>
+
+
+      <!-- MARK: Anthropic-Beispiel: konkrete Arbeitsschritte -->
+      <section class="slide" id="anthropic-example-operations-slide">
+        <h2>Anthropic-Beispiel: konkrete Arbeitsschritte</h2>
+        <div class="slide-body">
+          <img class="full-slide-image" src="../assets/fair_workflow_explained_extended_1.png"
+            alt="Anthropic example broken down into concrete operations">
+        </div>
+      </section>
+
+
+      <!-- MARK: Umsetzungsbedingungen gehören zur Provenienz -->
+      <section class="slide" id="anthropic-example-operations-slide-2">
+        <h2>Umsetzungsbedingungen gehören zur Provenienz</h2>
+        <div class="slide-body">
+          <img class="full-slide-image" src="../assets/fair_workflow_explained_extended_2.png"
+            alt="Anthropic example broken down into concrete operations">
+        </div>
+      </section>
+
+
+      <!-- MARK: Wie beschreiben wir Verarbeitungsschritte? -->
+      <section class="slide" id="anthropic-example-operations-slide-3">
+        <h2>Wie beschreiben wir Verarbeitungsschritte?</h2>
+        <div class="slide-body">
+          <img class="full-slide-image" src="../assets/fair_workflow_explained_extended_3.png"
+            alt="Anthropic example broken down into concrete operations">
+        </div>
+      </section>
+
+
+      <!-- MARK: Ontologie als funktionaler Wissensgraph -->
+      <section class="slide" id="anthropic-example-operations-slide-4">
+        <h2>Ontologie als funktionaler Wissensgraph</h2>
+        <div class="slide-body">
+          <img class="full-slide-image" src="../assets/fair_workflow_explained_extended_4.png"
+            alt="Anthropic example broken down into concrete operations">
+        </div>
+      </section>
+
+
+      <!-- MARK: Validierte Werkzeuge: Datentransformation in eigener Hand -->
+      <section class="slide" id="anthropic-example-operations-slide-5">
+        <h2>Validierte Werkzeuge: Datentransformation in eigener Hand</h2>
+        <div class="slide-body">
+          <img class="full-slide-image" src="../assets/fair_workflow_explained_extended_5.png"
+            alt="Anthropic example broken down into concrete operations">
+        </div>
+      </section>
+
+
+      <!-- MARK: Frontend: Analysen interaktiv steuern -->
+      <section class="slide" id="anthropic-example-operations-slide-6">
+        <h2>Frontend: Analysen interaktiv steuern</h2>
+        <div class="slide-body">
+          <img class="full-slide-image" src="../assets/fair_workflow_explained_extended_6.png"
+            alt="Frontend mit Wissensgraph, Workflow-Steuerung und Nutzeransicht">
+        </div>
+      </section>
+
+
+      <!-- MARK: Wissensgraph der streamfind-Ontologie -->
+      <style>
+        #ontology-network-slide .ontology-graph-toolbar {
+          align-items: center;
+          color: #274560;
+          display: flex;
+          font-size: .62em;
+          gap: 1.2em;
+          justify-content: space-between;
+          margin: .8em var(--side-gap) .35em;
+        }
+
+        #ontology-network-slide .ontology-graph-toolbar label {
+          align-items: center;
+          display: flex;
+          gap: .4em;
+        }
+
+        #ontology-network-slide .ontology-graph-toolbar input {
+          border: 1px solid #9fc6dc;
+          border-radius: 1em;
+          color: #274560;
+          font: inherit;
+          padding: .35em .75em;
+          width: 16em;
+        }
+
+        #ontology-network-slide .ontology-graph-hint {
+          color: #6b7c8c;
+          font-size: .9em;
+        }
+
+        #ontology-network-slide .ontology-graph-legend {
+          background: rgba(248, 250, 252, .92);
+          border-radius: .4em;
+          bottom: .75em;
+          color: #435363;
+          display: grid;
+          font-size: .42em;
+          gap: .35em;
+          left: .75em;
+          padding: .5em .7em;
+          pointer-events: none;
+          position: absolute;
+          z-index: 4;
+        }
+
+        #ontology-network-slide .ontology-graph-legend span {
+          align-items: center;
+          display: inline-flex;
+          gap: .35em;
+        }
+
+        #ontology-network-slide .ontology-graph-legend i {
+          border-radius: 50%;
+          display: inline-block;
+          height: .65em;
+          width: .65em;
+        }
+
+        #ontology-network-slide .ontology-network-wrap {
+          background: transparent;
+          border: 0;
+          height: 86%;
+          margin: 0 var(--side-gap);
+          overflow: hidden;
+          position: relative;
+        }
+
+        #ontology-network-slide #ontology-network-svg {
+          display: block;
+          height: 100%;
+          width: 100%;
+        }
+
+        #ontology-network-slide .ontology-graph-tooltip {
+          background: #202a35;
+          border: 1px solid #8bc6e0;
+          border-radius: .5em;
+          color: #fff;
+          font-size: .65em;
+          line-height: 1.25;
+          max-width: 24em;
+          padding: .5em .7em;
+          pointer-events: none;
+          position: absolute;
+          white-space: normal;
+          z-index: 5;
+        }
+
+        #ontology-network-slide .ontology-graph-tooltip strong {
+          color: #8bc6e0;
+          display: block;
+        }
+
+        #ontology-network-slide .ontology-graph-tooltip span {
+          display: block;
+        }
+
+        #ontology-network-slide .ontology-graph-tooltip-id {
+          color: #b8c9d8;
+          font-size: .85em;
+        }
+
+        #ontology-network-slide .ontology-graph-tooltip-definition {
+          color: #fff;
+          margin: .35em 0;
+        }
+      </style>
+      <section class="slide framework-story-slide" id="ontology-network-slide">
+        <h2>Wissensgraph der streamfind-Ontologie</h2>
+        <div class="ontology-graph-toolbar"><span><strong id="ontology-graph-count">1,210 entities · 5,407
+              relationships</strong></span><label>Find <input id="ontology-graph-search" type="search"
+              placeholder="operation, table…"></label><span class="ontology-graph-hint">hover for labels · drag to
+            explore · scroll to zoom</span></div>
+        <div class="ontology-network-wrap"><svg id="ontology-network-svg" role="img"
+            aria-label="Interactive force-directed graph of the streamfind ontology"></svg>
+          <div class="ontology-graph-legend" aria-label="Ontology groups">
+            <span data-ontology-group="core"><i style="background:#718394"></i>Core · <strong>374</strong></span>
+            <span data-ontology-class="ApiCommand"><i style="background:#c23b55"></i>Tools ·
+              <strong>59</strong></span>
+            <span data-ontology-group="mass_spec"><i style="background:#2f79a8"></i>Mass spectrometry ·
+              <strong>610</strong></span>
+            <span data-ontology-group="raman"><i style="background:#8a62ad"></i>Raman · <strong>67</strong></span>
+            <span data-ontology-group="sensors"><i style="background:#3d8b68"></i>Sensors · <strong>98</strong></span>
+            <span data-ontology-group="statistics"><i style="background:#c58b2c"></i>Statistics ·
+              <strong>61</strong></span>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- MARK: Was ist MCP (Model Context Protocol)? -->
+      <style>
+        #mcp-generic-slide .mcp-generic-flow {
+          align-items: center;
+          display: flex;
+          gap: 1em;
+          justify-content: center;
+          margin: 4% 4% 2%;
+        }
+
+        #mcp-generic-slide .mcp-generic-stage {
+          align-items: center;
+          background: #eef4fa;
+          border: 1px solid #c9dcee;
+          border-radius: .6em;
+          display: flex;
+          flex: 1 1 0;
+          flex-direction: column;
+          gap: .35em;
+          justify-content: center;
+          min-height: 7em;
+          padding: .7em;
+          text-align: center;
+        }
+
+        #mcp-generic-slide .mcp-generic-stage strong {
+          color: #0a4d8c;
+        }
+
+        #mcp-generic-slide .mcp-generic-stage>span:last-child {
+          color: #4a5a6a;
+          font-size: .62em;
+        }
+
+        #mcp-generic-slide .mcp-generic-icon {
+          align-items: center;
+          background: #202a35;
+          border-radius: 50%;
+          color: #fff;
+          display: flex;
+          font-size: 1.5em;
+          height: 1.7em;
+          justify-content: center;
+          width: 1.7em;
+        }
+
+        #mcp-generic-slide .mcp-explainer-arrow {
+          color: #a24e3c;
+          font-size: 1.5em;
+        }
+
+        #mcp-generic-slide .mcp-generic-code-row {
+          align-items: center;
+          display: flex;
+          gap: 2em;
+          justify-content: center;
+          margin: 1em auto 0;
+          max-width: 84%;
+          transform: none;
+        }
+
+        #mcp-generic-slide .mcp-generic-code-note {
+          color: #274560;
+          flex: 0 1 24%;
+          font-size: .68em;
+          line-height: 1.25;
+          margin-bottom: 0;
+          text-align: center;
+        }
+
+        #mcp-generic-slide .mcp-generic-code {
+          background: #202a35;
+          border-radius: 12px;
+          box-sizing: border-box;
+          color: #d7e3f0;
+          font-family: Consolas, monospace;
+          font-size: .55em;
+          line-height: 1.25;
+          padding: .7em 1em;
+          text-align: left;
+          white-space: pre-wrap;
+          flex: 0 0 42%;
+          width: 42%;
+        }
+
+        #mcp-generic-slide .mcp-generic-code code {
+          background: transparent;
+          color: #d7e3f0;
+        }
+
+        #mcp-generic-slide .mcp-json-key {
+          color: #f3c969;
+        }
+
+        #mcp-generic-slide .mcp-json-string {
+          color: #f6a6a6;
+        }
+
+        #mcp-generic-slide .mcp-json-punctuation {
+          color: #9eb5cc;
+        }
+
+        #mcp-generic-slide .mcp-json-brace {
+          color: #82cfff;
+        }
+      </style>
+      <section class="slide framework-story-slide" id="mcp-generic-slide">
+        <h2>Was ist MCP (Model Context Protocol)?</h2>
+        <div class="mcp-generic-flow">
+          <div class="mcp-generic-stage"><span class="mcp-generic-icon">U</span><strong>Nutzer</strong><span>stellt eine
+              Anfrage</span></div>
+          <div class="mcp-explainer-arrow">&rarr;</div>
+          <div class="mcp-generic-stage"><span class="mcp-generic-icon">?</span><strong>KI-Agent</strong><span>plant
+              eine Lösung</span></div>
+          <div class="mcp-explainer-arrow">&rarr;</div>
+          <div class="mcp-generic-stage"><span class="mcp-generic-icon">M</span><strong>MCP-Server</strong><span>stellt
+              entdeckbare Werkzeuge bereit</span></div>
+          <div class="mcp-explainer-arrow">&rarr;</div>
+          <div class="mcp-generic-stage"><span class="mcp-generic-icon">?</span><strong>Verbundenes
+              Werkzeug</strong><span>liefert Daten zurück</span></div>
+        </div>
+        <div class="mcp-generic-code-row">
+          <div class="mcp-generic-code-note">Eine JSON-RPC-Nachricht (Remote Procedure Call), die der KI-Agent an den
+            MCP-Server sendet.</div>
+          <pre class="mcp-generic-code code-block language-json"><code>{
+  "method": "tools/call",
+  "params": {
+    "name": "list_operations",
+    "arguments": {
+      "plugin": "mass_spec",
+      "module": "chromatograms"
+    }
+  }
+}</code></pre>
+        </div>
+      </section>
+
+
+      <!-- MARK: Wie entdeckt der KI-Agent Werkzeuge im MCP-Server? -->
+      <style>
+        #mcp-discovery-slide .mcp-discovery-flow {
+          align-items: center;
+          display: flex;
+          gap: 1em;
+          justify-content: center;
+          margin: 1.5% 4% 1%;
+        }
+
+        #mcp-discovery-slide .mcp-discovery-stage {
+          align-items: center;
+          background: #eef4fa;
+          border: 1px solid #c9dcee;
+          border-radius: .6em;
+          display: flex;
+          flex: 1 1 0;
+          flex-direction: column;
+          gap: .35em;
+          justify-content: center;
+          min-height: 7em;
+          padding: .7em;
+          text-align: center;
+          font-size: .8em;
+        }
+
+        #mcp-discovery-slide .mcp-discovery-stage strong {
+          color: #0a4d8c;
+        }
+
+        #mcp-discovery-slide .mcp-discovery-stage>span:last-child {
+          color: #4a5a6a;
+          font-size: .62em;
+        }
+
+        #mcp-discovery-slide .mcp-discovery-icon {
+          align-items: center;
+          background: #202a35;
+          border-radius: 50%;
+          color: #fff;
+          display: flex;
+          font-size: 1.5em;
+          height: 1.7em;
+          justify-content: center;
+          width: 1.7em;
+        }
+
+        #mcp-discovery-slide .mcp-discovery-arrow {
+          color: #a24e3c;
+          font-size: 1.5em;
+        }
+
+        #mcp-discovery-slide .mcp-discovery-code-row {
+          align-items: center;
+          display: flex;
+          gap: 1.5em;
+          justify-content: center;
+          margin: .2em auto 0;
+          max-width: 92%;
+        }
+
+        #mcp-discovery-slide .mcp-discovery-code-note {
+          color: #274560;
+          flex: 0 1 24%;
+          font-size: .62em;
+          line-height: 1.3;
+          margin-bottom: 0;
+          text-align: left;
+        }
+
+        #mcp-discovery-slide .mcp-discovery-code {
+          background: #202a35;
+          border-radius: 12px;
+          box-sizing: border-box;
+          color: #d7e3f0;
+          font-family: Consolas, monospace;
+          font-size: .55em;
+          height: auto !important;
+          line-height: 1.25;
+          margin: 0;
+          max-height: none !important;
+          min-height: 7em;
+          overflow: visible !important;
+          padding: .7em 1em;
+          text-align: left;
+          transform: none;
+          white-space: pre-wrap;
+          width: 62%;
+        }
+
+        #mcp-discovery-slide .mcp-discovery-code code {
+          background: transparent;
+          color: #d7e3f0;
+        }
+
+        #mcp-discovery-slide .mcp-json-key {
+          color: #f3c969;
+        }
+
+        #mcp-discovery-slide .mcp-json-string {
+          color: #f6a6a6;
+        }
+
+        #mcp-discovery-slide .mcp-json-punctuation {
+          color: #9eb5cc;
+        }
+
+        #mcp-discovery-slide .mcp-json-brace,
+        #mcp-discovery-slide .mcp-json-bracket {
+          color: #82cfff;
+        }
+      </style>
+      <section class="slide framework-story-slide" id="mcp-discovery-slide">
+        <h2>Wie entdeckt der KI-Agent Werkzeuge im MCP-Server?</h2>
+        <div class="mcp-discovery-flow">
+          <div class="mcp-discovery-stage"><span class="mcp-discovery-icon">?</span><strong>KI-Agent</strong><span>baut
+              eine Verbindung auf</span></div>
+          <div class="mcp-discovery-arrow">&rarr;</div>
+          <div class="mcp-discovery-stage"><span
+              class="mcp-discovery-icon">M</span><strong>MCP-Server</strong><span>lädt verfügbare Werkzeuge</span></div>
+          <div class="mcp-discovery-arrow">&rarr;</div>
+          <div class="mcp-discovery-stage"><span
+              class="mcp-discovery-icon">?</span><strong>tools/list</strong><span>liefert Namen und
+              Eingabeschemata</span></div>
+          <div class="mcp-discovery-arrow">&rarr;</div>
+          <div class="mcp-discovery-stage"><span class="mcp-discovery-icon">A</span><strong>KI-Agent</strong><span>wählt
+              ein Werkzeug und ruft es auf</span></div>
+        </div>
+        <div class="mcp-discovery-code-row">
+          <div class="mcp-discovery-code-note">Die Werkzeugliste enthält Beschreibungen und Eingabeschemata. Der Agent
+            wählt ein passendes Werkzeug und übergibt die erforderlichen Argumente.</div>
+          <pre class="mcp-discovery-code code-block language-json"><code>{
+  "tools": [
+    {
+      "name": "list_operations",
+      "description": "List exposed executable operations for a plugin and optional module, with optional search",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "plugin": { "type": "string" },
+          "module": { "type": "string" },
+          "search": { "type": "string" }
+        },
+        "required": ["plugin"]
+      }
+    }
+  ]
+}</code></pre>
+        </div>
+      </section>
+
+
+      <style>
+        .streamfind-teaser-slide {
+          background: #000;
+          overflow: hidden;
+          padding: 0 !important;
+        }
+
+        .streamfind-teaser-slide>.slide-chrome {
+          z-index: 1;
+        }
+
+        .streamfind-teaser-slide video {
+          display: block;
+          height: 100%;
+          inset: 0;
+          max-height: none;
+          max-width: none;
+          object-fit: contain;
+          position: absolute;
+          width: 100%;
+          z-index: 3;
+        }
+
+        .streamfind-teaser-hint {
+          align-items: center;
+          background: rgb(0 0 0 / 42%);
+          border: 1px solid rgb(255 255 255 / 55%);
+          border-radius: 50%;
+          bottom: 3%;
+          color: rgb(255 255 255 / 82%);
+          display: flex;
+          font-size: .45em;
+          height: 2.8em;
+          justify-content: center;
+          left: 3%;
+          opacity: .72;
+          pointer-events: none;
+          position: absolute;
+          transition: opacity .25s ease;
+          width: 2.8em;
+          z-index: 4;
+        }
+
+        .streamfind-teaser-play-indicator {
+          margin-left: .12em;
+        }
+
+        .streamfind-teaser-slide.is-started .streamfind-teaser-hint {
+          opacity: 0;
+        }
+
+        .streamfind-teaser-controls {
+          align-items: center;
+          background: rgb(0 0 0 / 72%);
+          border-radius: .45em;
+          bottom: 2%;
+          color: #fff;
+          display: flex;
+          gap: .55em;
+          left: 50%;
+          opacity: 0;
+          padding: .4em .65em;
+          pointer-events: auto;
+          position: absolute;
+          transform: translateX(-50%);
+          transition: opacity .2s ease;
+          width: min(74%, 980px);
+          z-index: 5;
+        }
+
+        .streamfind-teaser-controls:hover,
+        .streamfind-teaser-controls:focus-within {
+          opacity: 1;
+          pointer-events: auto;
+        }
+
+        .streamfind-teaser-play {
+          background: transparent;
+          border: 0;
+          color: inherit;
+          cursor: pointer;
+          font: inherit;
+          min-width: 2em;
+          padding: .15em;
+        }
+
+        .streamfind-teaser-seek {
+          cursor: pointer;
+          flex: 1;
+          min-width: 0;
+        }
+
+        .streamfind-teaser-time {
+          font-size: .5em;
+          font-variant-numeric: tabular-nums;
+          white-space: nowrap;
+        }
+      </style>
+      <!-- MARK: StreamFind MCP Teaser 01 -->
+      <section class="slide streamfind-teaser-slide" id="streamfind-mcp-teaser-01">
+        <video muted playsinline preload="metadata" aria-label="StreamFind MCP teaser 01">
+          <source src="../assets/streamfind_mcp_teaser/streamfind_mcp_teaser_01_0000-0600.mp4" type="video/mp4">
+        </video>
+        <div class="streamfind-teaser-hint" aria-label="Video abspielen" title="Video abspielen"><span
+            class="streamfind-teaser-play-indicator" aria-hidden="true">&#9654;</span></div>
+        <div class="streamfind-teaser-controls" aria-label="Video-Steuerung">
+          <button class="streamfind-teaser-play" type="button" aria-label="Abspielen">&#9654;</button>
+          <input class="streamfind-teaser-seek" type="range" min="0" max="0" value="0" step="0.05"
+            aria-label="Wiedergabeposition">
+          <span class="streamfind-teaser-time">0:00 / 0:00</span>
+        </div>
+      </section>
+
+      <!-- MARK: StreamFind MCP Teaser 02 -->
+      <section class="slide streamfind-teaser-slide" id="streamfind-mcp-teaser-02">
+        <video muted playsinline preload="metadata" aria-label="StreamFind MCP teaser 02">
+          <source src="../assets/streamfind_mcp_teaser/streamfind_mcp_teaser_02_0639-1851.mp4" type="video/mp4">
+        </video>
+        <div class="streamfind-teaser-hint" aria-label="Video abspielen" title="Video abspielen"><span
+            class="streamfind-teaser-play-indicator" aria-hidden="true">&#9654;</span></div>
+        <div class="streamfind-teaser-controls" aria-label="Video-Steuerung">
+          <button class="streamfind-teaser-play" type="button" aria-label="Abspielen">&#9654;</button>
+          <input class="streamfind-teaser-seek" type="range" min="0" max="0" value="0" step="0.05"
+            aria-label="Wiedergabeposition">
+          <span class="streamfind-teaser-time">0:00 / 0:00</span>
+        </div>
+      </section>
+
+      <!-- MARK: StreamFind MCP Teaser 03 -->
+      <section class="slide streamfind-teaser-slide" id="streamfind-mcp-teaser-03">
+        <video muted playsinline preload="metadata" aria-label="StreamFind MCP teaser 03">
+          <source src="../assets/streamfind_mcp_teaser/streamfind_mcp_teaser_03_1883-3583.mp4" type="video/mp4">
+        </video>
+        <div class="streamfind-teaser-hint" aria-label="Video abspielen" title="Video abspielen"><span
+            class="streamfind-teaser-play-indicator" aria-hidden="true">&#9654;</span></div>
+        <div class="streamfind-teaser-controls" aria-label="Video-Steuerung">
+          <button class="streamfind-teaser-play" type="button" aria-label="Abspielen">&#9654;</button>
+          <input class="streamfind-teaser-seek" type="range" min="0" max="0" value="0" step="0.05"
+            aria-label="Wiedergabeposition">
+          <span class="streamfind-teaser-time">0:00 / 0:00</span>
+        </div>
+      </section>
+
+      <!-- MARK: StreamFind MCP Teaser 04 -->
+      <section class="slide streamfind-teaser-slide" id="streamfind-mcp-teaser-04">
+        <video muted playsinline preload="metadata" aria-label="StreamFind MCP teaser 04">
+          <source src="../assets/streamfind_mcp_teaser/streamfind_mcp_teaser_04_3624-7237.mp4" type="video/mp4">
+        </video>
+        <div class="streamfind-teaser-hint" aria-label="Video abspielen" title="Video abspielen"><span
+            class="streamfind-teaser-play-indicator" aria-hidden="true">&#9654;</span></div>
+        <div class="streamfind-teaser-controls" aria-label="Video-Steuerung">
+          <button class="streamfind-teaser-play" type="button" aria-label="Abspielen">&#9654;</button>
+          <input class="streamfind-teaser-seek" type="range" min="0" max="0" value="0" step="0.05"
+            aria-label="Wiedergabeposition">
+          <span class="streamfind-teaser-time">0:00 / 0:00</span>
+        </div>
+      </section>
+
+      <!-- MARK: StreamFind MCP Teaser 05 -->
+      <section class="slide streamfind-teaser-slide" id="streamfind-mcp-teaser-05">
+        <video muted playsinline preload="metadata" aria-label="StreamFind MCP teaser 05">
+          <source src="../assets/streamfind_mcp_teaser/streamfind_mcp_teaser_05_7311-11255.mp4" type="video/mp4">
+        </video>
+        <div class="streamfind-teaser-hint" aria-label="Video abspielen" title="Video abspielen"><span
+            class="streamfind-teaser-play-indicator" aria-hidden="true">&#9654;</span></div>
+        <div class="streamfind-teaser-controls" aria-label="Video-Steuerung">
+          <button class="streamfind-teaser-play" type="button" aria-label="Abspielen">&#9654;</button>
+          <input class="streamfind-teaser-seek" type="range" min="0" max="0" value="0" step="0.05"
+            aria-label="Wiedergabeposition">
+          <span class="streamfind-teaser-time">0:00 / 0:00</span>
+        </div>
+      </section>
+
+
+      <!-- MARK: Aktuelle Workflow-Demos -->
+      <section class="slide" id="workflow-demos">
+        <h2>Aktuelle Workflow-Demos</h2>
+        <div class="slide-body">
+          <img class="full-slide-image" src="../assets/streamfind_demos_overview.png"
+            alt="Übersicht der im StreamFind-Prototyp verfügbaren Workflow-Demos">
+        </div>
+      </section>
+
+
+      <!-- MARK: Dateninput-Operationen -->
+      <section class="slide" id="t1">
+        <h2>Dateninput-Operationen</h2>
+        <div class="slide-body">
+          <img class="full-slide-image" src="../assets/streamfind_input_nodes.png"
+            alt="Übersicht der StreamFind-Knoten für Dateninput-Operationen">
+        </div>
       </section>
 
       <!--   -->
+      <!-- MARK: t2 -->
       <section class="slide basic-slide" id="t2">
 
       </section>
@@ -593,6 +1434,7 @@ project$run()</code></pre>
 
 
       <!-- Starter content slide; expand this deck from here. -->
+      <!-- MARK: CogniFlow pragmatisch umsetzen -->
       <section class="slide basic-slide" id="talk-outline">
         <h2>CogniFlow pragmatisch umsetzen</h2>
         <div class="slide-body">
@@ -605,16 +1447,16 @@ project$run()</code></pre>
         <h2></h2>
         <p></p>
         <div class="thank-you-visit"><span></span><br><strong></strong></div>
-        <img class="thank-you-qr" src="../assets/project_qr.png" alt="QR code for the streamfind project">
+        <img class="thank-you-qr" src="../assets/project_qr.png" alt="QR-Code zum streamfind-Projekt">
         <div class="thank-you-author"><strong></strong><span></span></div>
         <div class="thank-you-funding-note">Die Institute der JRF werden vom<br>Land NRW institutionell gefördert</div>
         <div class="title-logo iuta" aria-hidden="true"></div>
         <div class="title-logo ude" aria-hidden="true"></div>
         <div class="title-logo jrf" aria-hidden="true"></div>
-        <div class="thank-you-funding"><span>Funded by:</span>
+        <div class="thank-you-funding"><span>Gefördert durch:</span>
           <div class="thank-you-funding-logos"><img src="../assets/eu_funding.jpg"
-              alt="European Union and NextGenerationEU funding mark"><img src="../assets/bmftr_logo.png"
-              alt="BMFTR logo"><img src="../assets/funded_by_mkulnv_nrw.svg"
+              alt="Förderlogo der Europäischen Union und von NextGenerationEU"><img src="../assets/bmftr_logo.png"
+              alt="BMFTR-Logo"><img src="../assets/funded_by_mkulnv_nrw.svg"
               alt="Ministerium für Kultur und Wissenschaft des Landes Nordrhein-Westfalen"></div>
         </div>
       </section>
@@ -691,6 +1533,23 @@ project$run()</code></pre>
     Reveal.on('ready', syncSlideNumber);
     Reveal.on('slidechanged', syncSlideNumber);
 
+    var vibeSlide = document.getElementById('vibe-coding-slide');
+    var vibeVideo = vibeSlide && vibeSlide.querySelector('video');
+    function syncVibeVideo() {
+      if (!vibeVideo) return;
+      if (Reveal.getCurrentSlide() === vibeSlide) {
+        var playback = vibeVideo.play();
+        if (playback && typeof playback.catch === 'function') playback.catch(function () {});
+      } else {
+        vibeVideo.pause();
+        try {
+          if (vibeVideo.readyState > 0) vibeVideo.currentTime = 0;
+        } catch (error) {}
+      }
+    }
+    Reveal.on('ready', syncVibeVideo);
+    Reveal.on('slidechanged', syncVibeVideo);
+
     Reveal.on('ready', function () {
       revealFairRisk();
     });
@@ -741,6 +1600,154 @@ project$run()</code></pre>
         }, 4100 + index * 500));
       });
     }
+  </script>
+  <script src="assets/ontology_graph_renderer.js?v=6"></script>
+  <script src="../assets/template/vendor/highlight.js/highlight.min.js"></script>
+  <script src="../assets/template/vendor/highlight.js/languages/json.min.js"></script>
+  <script src="../assets/template/vendor/highlight.js/languages/r.min.js"></script>
+  <script src="../assets/template/highlight-r-functions.js"></script>
+  <script>
+    document.querySelectorAll('pre.code-block code').forEach(function (block) {
+      hljs.highlightElement(block);
+    });
+  </script>
+  <script>
+    (function () {
+      var teaserSlides = Array.from(document.querySelectorAll('.streamfind-teaser-slide')).filter(function (slide) {
+        return slide.id && slide.querySelector('video');
+      });
+
+      function formatTime(seconds) {
+        if (!Number.isFinite(seconds)) return '0:00';
+        var total = Math.floor(seconds);
+        return Math.floor(total / 60) + ':' + String(total % 60).padStart(2, '0');
+      }
+
+      function syncControls(slide) {
+        var video = slide.querySelector('video');
+        var seek = slide.querySelector('.streamfind-teaser-seek');
+        var time = slide.querySelector('.streamfind-teaser-time');
+        var button = slide.querySelector('.streamfind-teaser-play');
+        if (!video || !seek || !time || !button) return;
+        var duration = Number.isFinite(video.duration) ? video.duration : 0;
+        seek.max = String(duration);
+        if (document.activeElement !== seek) seek.value = String(video.currentTime || 0);
+        time.textContent = formatTime(video.currentTime || 0) + ' / ' + formatTime(duration);
+        var playing = !video.paused && !video.ended;
+        button.innerHTML = playing ? '&#10074;&#10074;' : '&#9654;';
+        button.setAttribute('aria-label', playing ? 'Pause' : 'Abspielen');
+      }
+
+      function advanceTeaser(slide) {
+        var slides = Reveal.getSlides();
+        var index = slides.indexOf(slide);
+        var nextSlide = index >= 0 ? slides[index + 1] : null;
+        if (nextSlide) {
+          nextSlide.scrollIntoView();
+          Reveal.sync();
+        } else Reveal.next();
+      }
+
+      function startTeaser(slide) {
+        var video = slide && slide.querySelector('video');
+        if (!video || !video.paused) return;
+        if (video.ended) video.currentTime = 0;
+        var hint = slide.querySelector('.streamfind-teaser-hint');
+        var playback;
+        try {
+          playback = video.play();
+        } catch (error) {
+          if (hint) { hint.setAttribute('aria-label', 'Video konnte nicht abgespielt werden'); hint.title = 'Video konnte nicht abgespielt werden'; }
+          return;
+        }
+        video.dataset.started = 'pending';
+        if (playback && typeof playback.then === 'function') {
+          playback.then(function () {
+            video.dataset.started = 'true';
+            slide.classList.add('is-started');
+            syncControls(slide);
+          }).catch(function () {
+            video.dataset.started = 'false';
+            slide.classList.remove('is-started');
+            if (hint) { hint.setAttribute('aria-label', 'Video konnte nicht abgespielt werden'); hint.title = 'Video konnte nicht abgespielt werden'; }
+            syncControls(slide);
+          });
+        } else {
+          video.dataset.started = 'true';
+          slide.classList.add('is-started');
+          syncControls(slide);
+        }
+      }
+
+      function resetTeaser(slide) {
+        var video = slide.querySelector('video');
+        video.pause();
+        try {
+          if (video.readyState > 0) video.currentTime = 0;
+        } catch (error) {
+          // Metadata may not be available yet; the timeupdate handler will refresh the controls later.
+        }
+        video.dataset.started = 'false';
+        slide.classList.remove('is-started');
+        var hint = slide.querySelector('.streamfind-teaser-hint');
+        if (hint) { hint.setAttribute('aria-label', 'Video abspielen'); hint.title = 'Video abspielen'; }
+        syncControls(slide);
+      }
+
+      teaserSlides.forEach(function (slide) {
+        var video = slide.querySelector('video');
+        var playButton = slide.querySelector('.streamfind-teaser-play');
+        var seek = slide.querySelector('.streamfind-teaser-seek');
+        var controls = slide.querySelector('.streamfind-teaser-controls');
+
+        ['loadedmetadata', 'durationchange', 'timeupdate', 'play', 'pause', 'ended'].forEach(function (name) {
+          video.addEventListener(name, function () { syncControls(slide); });
+        });
+        playButton.addEventListener('click', function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          if (video.paused || video.ended) startTeaser(slide);
+          else video.pause();
+        });
+        seek.addEventListener('input', function () {
+          if (Number.isFinite(video.duration)) video.currentTime = Number(seek.value);
+          syncControls(slide);
+        });
+        controls.addEventListener('click', function (event) { event.stopPropagation(); });
+        slide.addEventListener('click', function (event) {
+          if (event.target.closest('.streamfind-teaser-controls')) return;
+          if (Reveal.getCurrentSlide() !== slide) return;
+          event.preventDefault();
+          event.stopPropagation();
+          if (video.dataset.started === 'true' || video.dataset.started === 'pending') {
+            advanceTeaser(slide);
+          } else {
+            startTeaser(slide);
+          }
+        }, true);
+        syncControls(slide);
+      });
+
+      window.addEventListener('keydown', function (event) {
+        if (event.target.closest && event.target.closest('.streamfind-teaser-controls')) return;
+        var slide = Reveal.getCurrentSlide();
+        if (!slide || !slide.classList.contains('streamfind-teaser-slide')) return;
+        if (event.key !== 'ArrowRight' && event.key !== 'Enter' && event.code !== 'Space') return;
+        var video = slide.querySelector('video');
+        if (!video) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (video.dataset.started === 'true' || video.dataset.started === 'pending') {
+          advanceTeaser(slide);
+        } else {
+          startTeaser(slide);
+        }
+      }, true);
+
+      Reveal.on('slidechanged', function () {
+        teaserSlides.forEach(resetTeaser);
+      });
+    })();
   </script>
 </body>
 
