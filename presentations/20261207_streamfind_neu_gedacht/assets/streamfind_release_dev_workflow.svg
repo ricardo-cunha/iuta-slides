@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="920" viewBox="0 0 1920 920" role="img" aria-labelledby="title desc">
+  <title id="title">Build streamfind extensions from a release</title>
+  <desc id="desc">A release includes streamfind.exe, streamfind-mcp.exe, streamfind-app.exe, streamfind-dev.exe, the Dev Kit SDKs, and core semantic rules. Use them to build, validate, install, and activate plugin operations and viewers for semantic result assets.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M1,1 L10,6 L1,11 Z" fill="#4d7fa8"/></marker>
+    <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M1,1 L10,6 L1,11 Z" fill="#26845b"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#263746}
+      .eyebrow{font-size:21px;font-weight:700;letter-spacing:1.2px;fill:#52718b}
+      .title{font-size:31px;font-weight:700;fill:#07559b}
+      .body{font-size:24px}
+      .small{font-size:21px}
+      .code{font-family:Consolas,monospace;font-size:19px;fill:#07559b}
+      .card{fill:#f4f8fc;stroke:#9dbbd3;stroke-width:2}
+      .inner{fill:#fff;stroke:#c8d8e5;stroke-width:1.5}
+      .green{fill:#edf7f1;stroke:#7ab598;stroke-width:2}
+      .gold{fill:#fff7e8;stroke:#d9b36b;stroke-width:2}
+    </style>
+  </defs>
+  <rect x="22" y="18" width="1876" height="134" rx="22" fill="#edf4fa" stroke="#9dbbd3" stroke-width="2"/>
+  <text x="56" y="55" class="eyebrow">A streamfind release includes</text>
+  <g transform="translate(56 76)">
+    <rect width="250" height="53" rx="13" class="inner"/><text x="14" y="35" class="body" font-weight="700">streamfind.exe</text>
+    <rect x="262" width="290" height="53" rx="13" class="inner"/><text x="276" y="35" class="body" font-weight="700">streamfind-mcp.exe</text>
+    <rect x="564" width="270" height="53" rx="13" class="inner"/><text x="578" y="35" class="body" font-weight="700">streamfind-app.exe</text>
+    <rect x="846" width="270" height="53" rx="13" class="green"/><text x="860" y="35" class="body" font-weight="700">streamfind-dev.exe</text>
+    <rect x="1128" width="270" height="53" rx="13" class="inner"/><text x="1142" y="35" class="body" font-weight="700">Dev Kit (SDKs)</text>
+    <rect x="1410" width="402" height="53" rx="13" class="gold"/><text x="1424" y="35" class="small" font-weight="700">core rules &amp; semantic contracts</text>
+  </g>
+  <path d="M319 152 V202" fill="none" stroke="#4d7fa8" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="24" y="205" width="590" height="477" rx="22" class="card"/>
+    <text x="56" y="251" class="eyebrow">01 | BUILD A PLUGIN</text>
+    <text x="56" y="294" class="title">Develop operations</text>
+    <rect x="56" y="320" width="526" height="69" rx="13" class="inner"/>
+    <text x="78" y="349" class="code">streamfind dev plugin create ...</text>
+    <text x="78" y="376" class="small">Create the plugin scaffold</text>
+    <rect x="56" y="405" width="526" height="91" rx="13" class="inner"/>
+    <text x="78" y="437" class="code">plugin add-operation ...</text>
+    <text x="78" y="470" class="small">C++ operation + manifest + semantics</text>
+    <rect x="56" y="512" width="526" height="68" rx="13" class="gold"/>
+    <text x="78" y="541" class="body" font-weight="700">Build / Test / Validate</text>
+    <text x="78" y="568" class="small">against the SDK and core contracts</text>
+    <text x="56" y="634" class="small" fill="#52718b">Extend the graph while following core rules.</text>
+  </g>
+
+  <path d="M616 443 H662" fill="none" stroke="#4d7fa8" stroke-width="4" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="666" y="205" width="590" height="477" rx="22" class="card"/>
+    <text x="698" y="251" class="eyebrow">02 | DESCRIBE RESULTS SEMANTICALLY</text>
+    <text x="698" y="294" class="title">A contract, not a loose file</text>
+    <rect x="698" y="320" width="526" height="119" rx="13" class="inner"/>
+    <text x="722" y="356" class="body" font-weight="700">Operation to result asset</text>
+    <text x="722" y="390" class="small">Link the asset type and contract IRI</text>
+    <text x="722" y="419" class="small">to the shared ontology.</text>
+    <rect x="698" y="458" width="526" height="93" rx="13" class="gold"/>
+    <text x="722" y="494" class="body" font-weight="700">Core semantics remain binding</text>
+    <text x="722" y="527" class="small">Extensions use validated interfaces.</text>
+    <rect x="698" y="572" width="526" height="70" rx="13" class="green"/>
+    <text x="722" y="616" class="body" font-weight="700">Package / Install / Activate</text>
+  </g>
+
+  <path d="M1258 443 H1304" fill="none" stroke="#4d7fa8" stroke-width="4" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="1308" y="205" width="588" height="477" rx="22" class="card"/>
+    <text x="1340" y="251" class="eyebrow">03 | BUILD A MATCHING VIEWER</text>
+    <text x="1340" y="294" class="title">Make results visible</text>
+    <rect x="1340" y="320" width="524" height="69" rx="13" class="inner"/>
+    <text x="1362" y="350" class="code">streamfind dev viewer create ...</text>
+    <text x="1362" y="377" class="small">for a result contract IRI</text>
+    <rect x="1340" y="405" width="524" height="91" rx="13" class="inner"/>
+    <text x="1362" y="438" class="body" font-weight="700">Develop &amp; validate the viewer</text>
+    <text x="1362" y="472" class="small">manifest / result contract / bundle</text>
+    <rect x="1340" y="512" width="524" height="68" rx="13" class="green"/>
+    <text x="1362" y="541" class="body" font-weight="700">Package / Install / Activate</text>
+    <text x="1362" y="568" class="small">Viewer SDK from the same release</text>
+    <text x="1340" y="634" class="small" fill="#52718b">The active viewer matches the semantic result.</text>
+  </g>
+
+  <path d="M960 683 V728" fill="none" stroke="#26845b" stroke-width="4" marker-end="url(#arrowGreen)"/>
+  <rect x="24" y="738" width="1872" height="150" rx="22" fill="#edf7f1" stroke="#7ab598" stroke-width="2"/>
+  <text x="56" y="779" class="eyebrow" fill="#26714e">Inside the running streamfind release</text>
+  <g transform="translate(56 803)">
+    <rect width="500" height="62" rx="15" class="inner"/><text x="26" y="40" class="body" font-weight="700">Run a plugin operation</text>
+    <path d="M508 31 H566" fill="none" stroke="#26845b" stroke-width="4" marker-end="url(#arrowGreen)"/>
+    <rect x="578" width="500" height="62" rx="15" class="inner"/><text x="604" y="40" class="body" font-weight="700">Semantic result asset</text>
+    <path d="M1086 31 H1144" fill="none" stroke="#26845b" stroke-width="4" marker-end="url(#arrowGreen)"/>
+    <rect x="1156" width="596" height="62" rx="15" class="inner"/><text x="1182" y="40" class="body" font-weight="700">Display the matching active viewer</text>
+  </g>
+</svg>
+
+
+
