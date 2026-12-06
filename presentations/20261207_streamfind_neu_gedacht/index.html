@@ -5,7 +5,9 @@
   <meta charset="utf-8">
   <meta name="author" content="Ricardo Cunha">
   <meta name="author-email" content="cunha@iuta.de">
-  <meta name="presentation-title" content="streamfind reimagined: CogniFlow">
+  <meta name="presentation-coauthor" content="Gerrit Renner">
+  <meta name="presentation-coaffiliation" content="University of Duisburg-Essen">
+  <meta name="presentation-title" content="streamfind neu gedacht: CogniFlow">
   <meta name="presentation-date" content="7. Dezember 2026">
   <meta name="presentation-event" content="Erster CogniFlow Workshop">
   <meta name="presentation-location" content="Duisburg">
@@ -1489,29 +1491,32 @@ project$run()</code></pre>
     var presentation = {
       title: metadata('presentation-title'),
       author: metadata('author'),
+      coauthor: metadata('presentation-coauthor'),
       email: metadata('author-email'),
       date: metadata('presentation-date'),
       event: metadata('presentation-event'),
       affiliation: metadata('presentation-affiliation'),
+      coaffiliation: metadata('presentation-coaffiliation'),
       thankYou: metadata('presentation-thank-you'),
       thankYouSubtitle: metadata('presentation-thank-you-subtitle'),
       projectLink: metadata('presentation-project-link')
     };
+    presentation.authors = [presentation.author, presentation.coauthor].filter(Boolean).join(' | ');
+    presentation.affiliations = [presentation.affiliation, presentation.coaffiliation].filter(Boolean).join(' | ');
 
     document.title = presentation.title;
     document.querySelector('#title-slide .title').textContent = presentation.title;
     document.querySelector('#title-slide .title-date').textContent = presentation.date;
     document.querySelector('#title-slide .title-event').textContent = presentation.event;
     document.querySelector('#title-slide .title-location').textContent = metadata('presentation-location');
-    document.querySelector('#title-slide .title-speakers').textContent = presentation.author;
-    document.querySelector('#title-slide .title-affiliations').textContent = presentation.affiliation;
+    document.querySelector('#title-slide .title-speakers').textContent = presentation.authors;
+    document.querySelector('#title-slide .title-affiliations').textContent = presentation.affiliations;
     document.querySelector('.thank-you-slide h2').textContent = presentation.thankYou;
     document.querySelector('.thank-you-slide p').textContent = presentation.thankYouSubtitle;
     document.querySelector('.thank-you-slide .thank-you-visit span').textContent = presentation.thankYouSubtitle;
     document.querySelector('.thank-you-slide .thank-you-visit strong').textContent = presentation.projectLink;
-    document.querySelector('.thank-you-slide .thank-you-author strong').textContent =
-      [presentation.author, presentation.email].filter(Boolean).join(' | ');
-    document.querySelector('.thank-you-slide .thank-you-author span').textContent = presentation.affiliation;
+    document.querySelector('.thank-you-slide .thank-you-author strong').textContent = presentation.authors;
+    document.querySelector('.thank-you-slide .thank-you-author span').textContent = presentation.affiliations;
 
     var chromeTemplate = document.querySelector('#slide-chrome-template');
     document.querySelectorAll('.reveal .slides section.slide:not(.thank-you-slide)').forEach(function (slide) {
@@ -1522,7 +1527,7 @@ project$run()</code></pre>
       node.textContent = [presentation.date, presentation.event].filter(Boolean).join(' | ');
     });
     document.querySelectorAll('.metadata-footer').forEach(function (node) {
-      node.textContent = [presentation.author, presentation.email].filter(Boolean).join(' | ');
+      node.textContent = presentation.authors;
     });
 
     Reveal.initialize({
